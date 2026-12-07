@@ -7,6 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ميزانيتي">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
 <title>ميزانيتي</title>
 <style>
 :root{
@@ -86,11 +88,29 @@ nav button.on{color:var(--acc)}
 .err{color:var(--red);font-size:13px;min-height:18px;text-align:center}
 .link{background:none;border:none;color:var(--acc);font-family:inherit;font-size:13px;padding:6px}
 .toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;z-index:30;display:none}
+.splash{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .45s}
+.splash.out{opacity:0;pointer-events:none}
+.splash .coin{transform-box:fill-box;animation:drop .5s cubic-bezier(.35,0,.6,1) both}
+.splash .c2{animation-delay:.35s}.splash .c3{animation-delay:.7s}
+.splash .arw{stroke-dasharray:90;stroke-dashoffset:90;animation:draw .5s ease-out 1.2s forwards}
+.splash .sp-t{font-size:26px;font-weight:800;opacity:0;animation:fade .45s ease 1.65s forwards}
+@keyframes drop{0%{transform:translateY(-170px);opacity:0}65%{transform:translateY(3px);opacity:1}82%{transform:translateY(-4px)}100%{transform:translateY(0);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
 .chip button{background:none;border:none;color:var(--red);font-size:13px}
 </style>
 </head>
 <body>
 
+<div class="splash" id="splash">
+  <svg viewBox="0 0 140 140" width="150" height="150" aria-hidden="true">
+    <g class="coin c1"><ellipse cx="58" cy="112" rx="32" ry="9" fill="#e0952a"/><rect x="26" y="102" width="64" height="10" fill="#e0952a"/><ellipse cx="58" cy="102" rx="32" ry="9" fill="#ffb84d"/></g>
+    <g class="coin c2"><ellipse cx="58" cy="98" rx="32" ry="9" fill="#e0952a"/><rect x="26" y="88" width="64" height="10" fill="#e0952a"/><ellipse cx="58" cy="88" rx="32" ry="9" fill="#ffb84d"/></g>
+    <g class="coin c3"><ellipse cx="58" cy="84" rx="32" ry="9" fill="#e0952a"/><rect x="26" y="74" width="64" height="10" fill="#e0952a"/><ellipse cx="58" cy="74" rx="32" ry="9" fill="#ffb84d"/></g>
+    <path class="arw" d="M110 114 L110 50 M99 61 L110 49 L121 61" fill="none" stroke="#3ecf8e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="sp-t">ميزانيتي</div>
+</div>
 <div class="auth" id="authScreen">
   <div class="box">
     <h2>ميزانيتي</h2>
@@ -474,13 +494,17 @@ aReset.onclick=async()=>{const em=aEmail.value.trim();if(!em){aErr.textContent='
   try{await FB.reset(em);ask('أُرسل رابط تعيين كلمة المرور إلى بريدك الإلكتروني.',true);}catch(x){aerr(x);}};
 logoutBtn.onclick=async()=>{if(await ask('تسجيل الخروج من هذا الجهاز؟'))FB.out();};
 
+const splashT0=Date.now();
+window.hideSplash=()=>{const el=document.getElementById('splash');if(!el||el.dataset.h)return;el.dataset.h=1;
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),500);},Math.max(0,2200-(Date.now()-splashT0)));};
 window.onAuth=async user=>{
   if(!user){synced=null;db={start:0,incomes:[],expenses:[],debts:[],cats:DEF_CATS.slice()};render();
     signup=true;aToggle.onclick();aPass.value='';
-    authScreen.style.display='flex';authLoading.style.display='none';authForms.style.display='';return;}
+    authScreen.style.display='flex';authLoading.style.display='none';authForms.style.display='';hideSplash();return;}
   authLoading.style.display='';authLoading.textContent='جارٍ تحميل بياناتك…';authForms.style.display='none';
   try{await loadUser();accEmail.textContent='مسجل الدخول باسم: '+(user.email||'');authScreen.style.display='none';}
   catch(e){console.error(e);authLoading.textContent='تعذّر تحميل البيانات، تحقق من الاتصال ثم أعد فتح الصفحة.';}
+  hideSplash();
 };
 </script>
 
@@ -498,7 +522,7 @@ const firebaseConfig = {
 };
 
 const V='https://www.gstatic.com/firebasejs/10.12.2/';
-const showErr=m=>{document.getElementById('authLoading').textContent=m;};
+const showErr=m=>{document.getElementById('authLoading').textContent=m;window.hideSplash&&hideSplash();};
 if(firebaseConfig.apiKey.startsWith('PUT_')){showErr('لم تُضبط إعدادات Firebase بعد.');}
 else try{
   const {initializeApp}=await import(V+'firebase-app.js');
