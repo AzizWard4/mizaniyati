@@ -99,6 +99,8 @@ nav button.on{color:var(--acc)}
 @keyframes drop{0%{transform:translateY(-170px);opacity:0}65%{transform:translateY(3px);opacity:1}82%{transform:translateY(-4px)}100%{transform:translateY(0);opacity:1}}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fade{to{opacity:1}}
+.pays .pn{display:block;font-size:12px;color:var(--amber);margin-top:2px}
+.pnote{margin-top:6px;padding:8px!important;font-size:16px}
 .chip button{background:none;border:none;color:var(--red);font-size:13px}
 </style>
 </head>
@@ -181,7 +183,7 @@ nav button.on{color:var(--acc)}
   <div class="card">
     <h3 id="incFormTitle">إضافة دخل</h3>
     <form id="incForm">
-      <input type="number" step="0.01" min="0" id="incAmt" placeholder="المبلغ" required>
+      <input type="text" inputmode="decimal" autocomplete="off" id="incAmt" placeholder="المبلغ" required>
       <input type="text" id="incSrc" placeholder="المصدر (مرتب، عمل إضافي، ...)" required list="srcList">
       <datalist id="srcList"><option value="مرتب"><option value="عمل إضافي"><option value="مكافأة"><option value="هدية"></datalist>
       <input type="date" id="incDate" required>
@@ -198,7 +200,7 @@ nav button.on{color:var(--acc)}
   <div class="card">
     <h3 id="expFormTitle">إضافة مصروف</h3>
     <form id="expForm">
-      <input type="number" step="0.01" min="0" id="expAmt" placeholder="المبلغ" required>
+      <input type="text" inputmode="decimal" autocomplete="off" id="expAmt" placeholder="المبلغ" required>
       <select id="expCat" required></select>
       <input type="date" id="expDate" required>
       <input type="text" id="expNote" placeholder="الوصف (اختياري)">
@@ -220,7 +222,7 @@ nav button.on{color:var(--acc)}
     <h3 id="debtFormTitle">إضافة دين</h3>
     <form id="debtForm">
       <input type="text" id="debtPerson" placeholder="اسم الشخص أو الجهة" required>
-      <input type="number" step="0.01" min="0" id="debtTotal" placeholder="قيمة الدين" required>
+      <input type="text" inputmode="decimal" autocomplete="off" id="debtTotal" placeholder="قيمة الدين" required>
       <input type="date" id="debtDate" required>
       <input type="text" id="debtNote" placeholder="ملاحظة (اختياري)">
       <button class="btn" type="submit" id="debtBtn">حفظ</button>
@@ -240,7 +242,7 @@ nav button.on{color:var(--acc)}
     <div id="startOpen">
       <p class="note" style="margin-bottom:8px">المبلغ الموجود لديك الآن. عند الحفظ يُسجَّل تاريخ الإدخال ويُقفل الرصيد، وكل حركة قبله تُعدّ سابقة ولا تُخصم منه.</p>
       <form id="startForm">
-        <input type="number" step="0.01" min="0" id="startAmt" placeholder="0" required>
+        <input type="text" inputmode="decimal" autocomplete="off" id="startAmt" placeholder="0" required>
         <button class="btn" type="submit">حفظ وإقفال</button>
       </form>
     </div>
@@ -343,6 +345,10 @@ const fmt=n=>(Math.round(n*100)/100).toLocaleString('en-US',{maximumFractionDigi
 const dmy=s=>{if(!s)return'';const[y,m,d]=s.split('-');return `${+d}/${+m}/${y}`;};
 const today=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* تحويل المبلغ المكتوب إلى رقم (يقبل الأرقام العربية والفاصلة) */
+const num=v=>{const t=String(v||'').trim().replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[٫,،]/g,'.').replace(/\s/g,'');
+  return /^\d+(\.\d+)?$|^\.\d+$/.test(t)?parseFloat(t):NaN;};
+const badNum=()=>{ask('اكتب المبلغ بالأرقام فقط.',true);};
 const sum=(a,f=x=>x.amount)=>a.reduce((s,x)=>s+(+f(x)||0),0);
 
 let cur=new Date();cur=new Date(cur.getFullYear(),cur.getMonth(),1);
@@ -360,7 +366,8 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
 /* ===== income ===== */
 let editInc=null;
 incForm.onsubmit=e=>{e.preventDefault();
-  const o={amount:+incAmt.value,source:incSrc.value.trim(),date:incDate.value,note:incNote.value.trim()};
+  const amt=num(incAmt.value);if(isNaN(amt)){badNum();return;}
+  const o={amount:amt,source:incSrc.value.trim(),date:incDate.value,note:incNote.value.trim()};
   if(editInc){Object.assign(db.incomes.find(x=>x.id===editInc),o);}else db.incomes.push({id:uid(),created:Date.now(),...o});
   resetInc();save();};
 function resetInc(){editInc=null;incForm.reset();incDate.value=today();incBtn.textContent='حفظ';incCancel.style.display='none';incFormTitle.textContent='إضافة دخل';}
@@ -371,7 +378,8 @@ async function delIncome(id){if(await ask('حذف هذا الدخل؟')){db.inco
 /* ===== expenses ===== */
 let editExp=null;
 expForm.onsubmit=e=>{e.preventDefault();
-  const o={amount:+expAmt.value,category:expCat.value,date:expDate.value,note:expNote.value.trim()};
+  const amt=num(expAmt.value);if(isNaN(amt)){badNum();return;}
+  const o={amount:amt,category:expCat.value,date:expDate.value,note:expNote.value.trim()};
   if(editExp){Object.assign(db.expenses.find(x=>x.id===editExp),o);}else db.expenses.push({id:uid(),created:Date.now(),...o});
   resetExp();save();};
 function resetExp(){editExp=null;const c=expCat.value;expForm.reset();expCat.value=c;expDate.value=today();expBtn.textContent='حفظ';expCancel.style.display='none';expFormTitle.textContent='إضافة مصروف';}
@@ -395,7 +403,8 @@ async function delCat(i){const c=db.cats[i];
 let debtView='onme',editDebt=null;
 function setDebtView(v){debtView=v;segOnMe.classList.toggle('on',v==='onme');segForMe.classList.toggle('on',v==='forme');resetDebt();render();}
 debtForm.onsubmit=e=>{e.preventDefault();
-  const o={person:debtPerson.value.trim(),total:+debtTotal.value,date:debtDate.value,note:debtNote.value.trim()};
+  const tot=num(debtTotal.value);if(isNaN(tot)){badNum();return;}
+  const o={person:debtPerson.value.trim(),total:tot,date:debtDate.value,note:debtNote.value.trim()};
   if(editDebt){Object.assign(db.debts.find(x=>x.id===editDebt),o);}else db.debts.push({id:uid(),type:debtView,payments:[],...o});
   resetDebt();save();};
 function resetDebt(){editDebt=null;debtForm.reset();debtDate.value=today();debtBtn.textContent='حفظ';debtCancel.style.display='none';
@@ -403,15 +412,16 @@ function resetDebt(){editDebt=null;debtForm.reset();debtDate.value=today();debtB
 function editDebtF(id){const x=db.debts.find(d=>d.id===id);editDebt=id;debtPerson.value=x.person;debtTotal.value=x.total;debtDate.value=x.date;debtNote.value=x.note||'';
   debtBtn.textContent='حفظ التعديل';debtCancel.style.display='';debtFormTitle.textContent='تعديل دين';window.scrollTo(0,0);}
 async function delDebt(id){if(await ask('حذف هذا الدين وكل دفعاته؟')){db.debts=db.debts.filter(x=>x.id!==id);save();}}
-async function addPay(id){const a=+document.getElementById('pa_'+id).value,dt=document.getElementById('pd_'+id).value||today();
-  if(!(a>0))return;const d=db.debts.find(x=>x.id===id);
+async function addPay(id){const a=num(document.getElementById('pa_'+id).value),dt=document.getElementById('pd_'+id).value||today();
+  const pn=(document.getElementById('pn_'+id).value||'').trim();
+  if(!(a>0)){badNum();return;}const d=db.debts.find(x=>x.id===id);
   const rem=d.total-sum(d.payments);
   if(a>rem+0.001&&!await ask(`المبلغ أكبر من المتبقي (${fmt(rem)}). هل تريد المتابعة؟`))return;
-  d.payments.push({id:uid(),created:Date.now(),amount:a,date:dt});save();}
+  d.payments.push({id:uid(),created:Date.now(),amount:a,date:dt,note:pn});save();}
 async function delPay(did,pid){if(await ask('حذف هذه الدفعة؟')){const d=db.debts.find(x=>x.id===did);d.payments=d.payments.filter(p=>p.id!==pid);save();}}
 
 /* start balance */
-startForm.onsubmit=async e=>{e.preventDefault();if(db.startTs)return;const v=+startAmt.value;if(!(v>=0))return;
+startForm.onsubmit=async e=>{e.preventDefault();if(db.startTs)return;const v=num(startAmt.value);if(isNaN(v)){badNum();return;}
   if(!await ask(`سيُحفظ رصيد البداية ${fmt(v)} بتاريخ اليوم ${dmy(today())} ويُقفل. هل أنت متأكد؟`))return;
   db.start=v;db.startDate=today();db.startTs=Date.now();save();};
 /* هل الحركة بعد رصيد البداية؟ */
@@ -470,8 +480,8 @@ function render(){
         <div><div class="note">المتبقي</div><b class="${done?'g':'r'}">${done?'مسدّد ✓':fmt(rem)}</b></div>
       </div>
       <div class="bar"><i style="width:${pct}%;background:var(--green)"></i></div>
-      ${d.payments.length?`<div class="pays">${d.payments.slice().sort(sortD).map(p=>`<div><span>${dmy(p.date)}${prevTag(p)}</span><span>${fmt(p.amount)} <button class="icon" style="width:22px;height:22px;font-size:11px" onclick="delPay('${d.id}','${p.id}')">✕</button></span></div>`).join('')}</div>`:''}
-      ${done?'':`<div class="inline"><input type="number" step="0.01" min="0" id="pa_${d.id}" placeholder="${isOn?'مبلغ الدفعة':'مبلغ مسترجع'}"><input type="date" id="pd_${d.id}" value="${today()}"><button class="btn sm" onclick="addPay('${d.id}')">إضافة</button></div>`}
+      ${d.payments.length?`<div class="pays">${d.payments.slice().sort(sortD).map(p=>`<div><span>${dmy(p.date)}${prevTag(p)}${p.note?`<span class="pn">${esc(p.note)}</span>`:''}</span><span>${fmt(p.amount)} <button class="icon" style="width:22px;height:22px;font-size:11px" onclick="delPay('${d.id}','${p.id}')">✕</button></span></div>`).join('')}</div>`:''}
+      ${done?'':`<div class="inline"><input type="text" inputmode="decimal" autocomplete="off" id="pa_${d.id}" placeholder="${isOn?'مبلغ الدفعة':'مبلغ مسترجع'}"><input type="date" id="pd_${d.id}" value="${today()}"><button class="btn sm" onclick="addPay('${d.id}')">إضافة</button></div><input type="text" class="pnote" id="pn_${d.id}" placeholder="ملاحظة على الدفعة (اختياري)">`}
     </div>`}).join(''):'<div class="empty">لا توجد ديون مسجلة</div>';
 
   const lk=!!db.startTs;startOpen.style.display=lk?'none':'';startLocked.style.display=lk?'':'none';
