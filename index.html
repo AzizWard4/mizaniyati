@@ -457,11 +457,12 @@ function render(){
   hCats.innerHTML=cats.length?cats.map(([c,v])=>`<div class="cat"><div class="row"><span>${esc(c)}</span><span>${fmt(v)} · ${Math.round(v/exp*100)}%</span></div><div class="bar"><i style="width:${v/exp*100}%"></i></div></div>`).join(''):'<div class="empty">لا توجد مصروفات في هذا الشهر</div>';
 
   const sortD=(a,b)=>b.date.localeCompare(a.date);
-  incList.innerHTML=mi.length?mi.sort(sortD).map(x=>`<div class="it"><div><div class="t">${esc(x.source)}${prevTag(x)}</div><div class="s">${dmy(x.date)}${x.note?' · '+esc(x.note):''}</div></div>
+  const sortNew=(a,b)=>b.date.localeCompare(a.date)||((b.created||0)-(a.created||0));
+  incList.innerHTML=mi.length?mi.sort(sortNew).map(x=>`<div class="it"><div><div class="t">${esc(x.source)}${prevTag(x)}</div><div class="s">${dmy(x.date)}${x.note?' · '+esc(x.note):''}</div></div>
     <div class="acts"><span class="amt g">${fmt(x.amount)}</span><button class="icon" onclick="editIncome('${x.id}')">✎</button><button class="icon" onclick="delIncome('${x.id}')">✕</button></div></div>`).join('')
     +`<div class="it"><b>المجموع</b><b class="g">${fmt(inc)}</b></div>`:'<div class="empty">لا يوجد دخل مسجل في هذا الشهر</div>';
 
-  expList.innerHTML=me.length?me.sort(sortD).map(x=>`<div class="it"><div><div class="t">${esc(x.category)}${prevTag(x)}</div><div class="s">${dmy(x.date)}${x.note?' · '+esc(x.note):''}</div></div>
+  expList.innerHTML=me.length?me.sort(sortNew).map(x=>`<div class="it"><div><div class="t">${esc(x.category)}${prevTag(x)}</div><div class="s">${dmy(x.date)}${x.note?' · '+esc(x.note):''}</div></div>
     <div class="acts"><span class="amt r">${fmt(x.amount)}</span><button class="icon" onclick="editExpense('${x.id}')">✎</button><button class="icon" onclick="delExpense('${x.id}')">✕</button></div></div>`).join('')
     +`<div class="it"><b>المجموع</b><b class="r">${fmt(exp)}</b></div>`:'<div class="empty">لا توجد مصروفات مسجلة في هذا الشهر</div>';
 
