@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0b5f50">
+<meta name="theme-color" content="#dfe8f6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ميزانيتي">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-180.png?v=2">
-<link rel="icon" type="image/png" href="icon-180.png?v=2">
+<link rel="apple-touch-icon" href="icon-180.png?v=3">
+<link rel="icon" type="image/png" href="icon-180.png?v=3">
 <title>ميزانيتي</title>
 <style>
 @font-face{font-family:Zain;src:url(fonts/zain-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}
@@ -243,10 +243,197 @@ nav #plus{color:var(--txt);font-weight:700;margin-top:-38px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 @media(max-width:389px){#coins{width:104px}}
 @media(max-width:350px){.seg button{font-size:15px}.pair{grid-template-columns:minmax(0,1fr)}.bill .big{font-size:48px}.bill .big[data-n="2"]{font-size:42px}.bill .big[data-n="3"]{font-size:34px}.bill .big[data-n="4"]{font-size:28px}#coins{width:96px}.trio .v{font-size:17px}.w{padding-inline:14px}.it{gap:8px}}
+
+/* ================= الزجاج السائل ================= */
+:root{
+  --w1:#8fdcd3;--w2:#d6f3e4;--o1:#ffe09a;--o2:#3fb9c4;--o3:#b9a6f2;--o4:#7fe0a8;
+  --bg:transparent;--card:rgba(255,255,255,.5);--soft:rgba(255,255,255,.42);--line:rgba(9,50,50,.13);
+  --txt:#08282a;--mut:#274a4b;--onf:#08282a;--onfm:#274a4b;--field:transparent;
+  --acc:#0b7168;--acc-ink:#fff;--note-ink:#08282a;--fill:rgba(255,255,255,.55);--spent:#0b7168;
+  --pos:#05603f;--neg:#a8231a;--own:#1d4c94;--up:#05603f;--solid:#e9f8f3;
+  --glass:rgba(255,255,255,.38);--rim:rgba(255,255,255,.95);--rim2:rgba(255,255,255,.4);--sh:rgba(6,60,64,.35);--thumb:rgba(255,255,255,.8);
+  --spring:cubic-bezier(.3,1.5,.5,1);
+}
+:root[data-look=plum]{
+  --w1:#ffb59c;--w2:#ffe6d0;--o1:#ffd46b;--o2:#ff7f9f;--o3:#c79bf0;--o4:#ffc2a0;
+  --bg:transparent;--card:rgba(255,255,255,.52);--soft:rgba(255,255,255,.44);--line:rgba(80,20,30,.13);
+  --txt:#3a0f1c;--mut:#653341;--onf:#3a0f1c;--onfm:#5d2b39;--field:transparent;
+  --acc:#b02a50;--acc-ink:#fff;--note-ink:#3a0f1c;--fill:rgba(255,255,255,.55);--spent:#b02a50;--neg:#a3121f;--up:#05603f;--pos:#05583a;--solid:#fff0e8;--sh:rgba(120,30,40,.35);
+}
+:root[data-look=coal]{
+  --w1:#1b1a1c;--w2:#2a2320;--o1:#b87410;--o2:#1f6f5a;--o3:#6b3f7d;--o4:#8a3b2d;
+  --bg:transparent;--card:rgba(255,255,255,.1);--soft:rgba(255,255,255,.1);--line:rgba(255,255,255,.14);
+  --txt:#fbf6ee;--mut:#d8cfc2;--onf:#fbf6ee;--onfm:#d8cfc2;--field:transparent;
+  --acc:#f7c552;--acc-ink:#2b1d00;--note-ink:#fbf6ee;--fill:rgba(255,255,255,.14);--spent:#8f6a1c;
+  --pos:#86e6b2;--neg:#ffa196;--own:#b7ccff;--up:#86e6b2;--solid:#2c2725;
+  --glass:rgba(60,54,50,.42);--rim:rgba(255,255,255,.5);--rim2:rgba(255,255,255,.14);--sh:rgba(0,0,0,.7);--thumb:rgba(255,255,255,.22);
+}
+html{background:var(--w1)}
+body{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+/* الخلفية الحية */
+.wall{position:fixed;inset:-12% -25%;z-index:-1;pointer-events:none;background:
+  radial-gradient(42% 30% at 78% 14%,var(--o1),transparent 72%),radial-gradient(46% 34% at 18% 30%,var(--o2),transparent 72%),
+  radial-gradient(44% 30% at 80% 62%,var(--o3),transparent 72%),radial-gradient(50% 32% at 24% 88%,var(--o4),transparent 72%),linear-gradient(var(--w1),var(--w2))}
+.bub{position:fixed;z-index:-1;pointer-events:none;border-radius:50%;will-change:transform;animation:float 17s ease-in-out infinite alternate;background:
+  radial-gradient(circle at 31% 23%,rgba(255,255,255,.95) 0 3%,rgba(255,255,255,.35) 9%,transparent 30%),radial-gradient(circle at 72% 82%,rgba(255,255,255,.5),transparent 26%),radial-gradient(circle,transparent 54%,rgba(255,255,255,.34) 96%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset -6px -8px 22px rgba(255,255,255,.28),0 14px 30px -14px var(--sh)}
+:root[data-look=coal] .bub{opacity:.42}
+@keyframes float{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+
+/* مادة الزجاج */
+.glass,.bill,.month,nav .cap,#plus span,.seg,.modal .box,.debt,.box2,.blank,.owe button,.cats,.resb,#authForms{
+  background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
+  box-shadow:inset 0 1.5px 1px -0.5px var(--rim),inset 1.5px 0 1px -1px var(--rim),inset 0 0 0 1px var(--rim2),inset 0 -14px 22px -16px var(--rim),0 14px 30px -18px var(--sh)}
+.field,.home-f{background:none}
+.top h1{font-size:34px}
+.month{border-radius:99px;padding:0 2px}
+.month span{min-width:92px;font-size:17px}
+.lead .big{font-size:56px}
+
+.bill{border-radius:34px;min-height:214px;padding:20px 24px 0}
+.bill .big{font-size:62px}.bill .big.r{color:var(--neg)}
+.bill .note{background:var(--soft);margin:16px -24px 0;padding:12px 24px;color:var(--txt)}
+#coins{filter:drop-shadow(0 8px 10px var(--sh))}
+.resb{border-radius:28px;padding:18px}
+.strip{height:54px;border-radius:99px;background:var(--soft);box-shadow:inset 0 2px 5px -2px var(--sh)}
+.strip .sp{border-radius:99px;box-shadow:inset 0 2px 2px -1px rgba(255,255,255,.75),inset 0 -8px 12px -8px rgba(255,255,255,.5)}
+.strip .lf{background:none;border:0;color:var(--txt)}
+
+/* فقاعات التصنيفات: مساحة الفقاعة بقدر المبلغ */
+.pack{position:relative;container-type:inline-size;margin-bottom:8px}
+.pk{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15;color:var(--txt);animation:bob 5s ease-in-out infinite alternate;
+  background:radial-gradient(circle at 32% 20%,rgba(255,255,255,.95) 0 2.5%,rgba(255,255,255,.4) 10%,transparent 32%),radial-gradient(circle at 70% 88%,rgba(255,255,255,.55),transparent 28%),radial-gradient(circle,rgba(255,255,255,.34) 30%,var(--t) 100%);
+  box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.65),inset 0 -8px 18px -6px rgba(255,255,255,.5),0 14px 24px -14px var(--sh)}
+:root[data-look=coal] .pk{background:radial-gradient(circle at 32% 20%,rgba(255,255,255,.7) 0 2%,rgba(255,255,255,.16) 10%,transparent 32%),radial-gradient(circle,rgba(30,26,24,.5) 30%,var(--t) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 14px 24px -14px var(--sh)}
+.pk b{font-weight:800}.pk span{font-weight:700}
+@keyframes bob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+.cats{border-radius:28px;padding:6px 16px}
+.cat{background:none;border-radius:0;margin:0;padding:0;min-height:48px}.cat+.cat{border-top:1px solid var(--line)}.cat i{display:none}
+.owe button{border-radius:26px;padding:14px 18px;transition:transform .35s var(--spring)}
+
+.seg{border-radius:99px;padding:4px}
+.seg button{border-radius:99px;color:var(--mut)}
+.seg button.on,:root[data-look=coal] .seg button.on{background:var(--thumb);color:var(--txt);box-shadow:inset 0 1px 1px var(--rim),0 4px 10px -5px var(--sh)}
+.it{background:var(--card);padding:9px 16px}
+.day+.it{border-radius:26px 26px 0 0}.it.z{border-radius:0 0 26px 26px}.day+.it.z{border-radius:26px}
+.it>svg:first-child{border-radius:50%;background:var(--thumb);box-shadow:inset 0 1px 1px var(--rim)}
+.day{color:var(--txt);padding-inline-start:16px}
+.debt,.box2,.blank{border-radius:28px;padding-inline:18px}
+.bar{border-radius:99px;background:var(--soft)}.bar i{border-radius:99px;box-shadow:inset 0 1.5px 1px -0.5px rgba(255,255,255,.8)}
+
+/* الأزرار: زجاج ملوّن */
+.btn{border-radius:99px;box-shadow:inset 0 1.5px 1px -0.5px rgba(255,255,255,.75),inset 0 -10px 14px -10px rgba(255,255,255,.4),0 10px 20px -12px var(--sh);transition:transform .35s var(--spring)}
+.btn.sec{background:var(--thumb)}
+button:active{opacity:1}.btn:active,#plus:active span,.owe button:active,.month button:active{transform:scale(.94)}
+.looks button{border-radius:22px;background:var(--soft)}
+.looks button::before{background:var(--c);box-shadow:inset 0 2px 2px rgba(255,255,255,.8)}
+.tag{background:var(--thumb);border-radius:99px}
+
+/* الشريط العائم */
+nav{inset:auto 0 calc(14px + max(0px,env(safe-area-inset-bottom) - 14px));background:none;border:0;padding:0 16px;gap:10px;align-items:center;pointer-events:none}
+nav>*{pointer-events:auto}
+nav .cap{position:relative;display:flex;flex:1;max-width:400px;border-radius:99px;padding:5px;--glass:rgba(255,255,255,.5)}
+:root[data-look=coal] nav .cap{--glass:rgba(50,45,42,.6)}
+nav .cap button{position:relative;z-index:1;padding:7px 0 5px;color:var(--txt);font-size:14px;transition:padding .3s}
+nav button.on{color:var(--acc)}
+nav .lb{display:block;max-height:22px;overflow:hidden;transition:max-height .3s,opacity .2s}
+.lens{position:absolute;top:5px;bottom:5px;right:5px;width:calc((100% - 10px)/4);border-radius:99px;background:var(--thumb);box-shadow:inset 0 1.5px 1px -0.5px var(--rim),inset 0 0 0 1px var(--rim2),0 5px 12px -7px var(--sh);transition:transform .5s var(--spring);transform:translateX(calc(var(--i,0)*-100%))}
+nav #plus{flex:none;margin:0;padding:0}
+#plus span{width:62px;height:62px;border-radius:50%;background:var(--acc);box-shadow:inset 0 2px 2px -1px rgba(255,255,255,.85),inset 0 -14px 18px -12px rgba(255,255,255,.55),0 12px 24px -12px var(--sh);transition:transform .35s var(--spring)}
+body.slim nav .lb{max-height:0;opacity:0}body.slim nav .cap button{padding:10px 0}
+
+/* النوافذ */
+.modal{background:rgba(5,25,28,.28)}
+.modal .box{--glass:color-mix(in srgb,var(--solid) 80%,transparent);margin:0 8px calc(8px + env(safe-area-inset-bottom)/2);border-radius:36px;padding:18px 20px 20px;-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8)}
+#askModal .box{margin:0;border-radius:34px}
+input,select{border-radius:18px;background-color:var(--card);border-color:var(--line)}
+input.amt-in{background:var(--thumb);border-radius:26px;box-shadow:inset 0 2px 6px -3px var(--sh)}
+.toast,.toast.ok,:root[data-look=coal] .toast.ok{border-radius:99px;bottom:calc(104px + env(safe-area-inset-bottom))}
+.auth,.splash{background:linear-gradient(var(--w1),var(--w2))}
+#authForms{border-radius:32px}.gbtn{border-radius:99px}
+.splash .arw{stroke:var(--solid)}:root[data-look=coal] .splash .arw{stroke:#2a2320}
+@media(prefers-reduced-transparency:reduce){:root{--glass:var(--solid);--card:var(--solid)}}
+@media(max-width:389px){.bill .big{font-size:52px}}
+@media(max-width:350px){.top h1{font-size:28px}.bill .big{font-size:44px}nav{padding:0 10px}nav .cap button{font-size:13px}}
+#askModal .box{--glass:color-mix(in srgb,var(--solid) 95%,transparent)}
+nav .cap{--glass:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7)}
+:root[data-look=coal] nav .cap{--glass:rgba(50,45,42,.78)}
+:root[data-look=coal] #coins .arr.dn{stroke:#ff8678}
+.month span{white-space:nowrap}
+@media(max-width:350px){.month span{font-size:15px;min-width:84px}.month button{width:38px}nav .cap button{font-size:12px}}
+.modal .box{--glass:color-mix(in srgb,var(--solid) 90%,transparent)}
+nav .cap{--glass:color-mix(in srgb,var(--solid) 78%,transparent)}
+:root[data-look=coal] nav .cap{--glass:color-mix(in srgb,var(--solid) 80%,transparent)}
+/* ================= هدوء أبل ================= */
+:root{
+  --w1:#dfe8f6;--w2:#f1f2f8;--o1:#f6dcc8;--o2:#a8cbf3;--o3:#cdc4f3;--o4:#bfe6da;
+  --card:rgba(255,255,255,.34);--soft:rgba(255,255,255,.3);--line:rgba(20,30,60,.1);
+  --txt:#0e1626;--mut:#3d4759;--onf:#0e1626;--onfm:#3d4759;
+  --acc:#0a64d2;--acc-ink:#fff;--note-ink:#0e1626;--fill:rgba(255,255,255,.5);--spent:#0a64d2;
+  --pos:#0b6b3a;--neg:#b42318;--own:#0a64d2;--up:#0b6b3a;--solid:#eef2f9;
+  --glass:rgba(255,255,255,.26);--rim:rgba(255,255,255,.98);--rim2:rgba(255,255,255,.5);--sh:rgba(30,45,80,.22);--thumb:rgba(255,255,255,.85);
+  --spring:cubic-bezier(.34,1.56,.5,1);
+}
+:root[data-look=plum]{--w1:#f6e1da;--w2:#f7eef0;--o1:#fbd3bd;--o2:#f3b6c8;--o3:#d9c6f0;--o4:#fde2c8;--glass:rgba(255,255,255,.28);--sh:rgba(90,30,50,.22)}
+:root[data-look=coal]{--w1:#0d0e12;--w2:#16171d;--o1:#3a3150;--o2:#1d3a52;--o3:#3b2a45;--o4:#16352f;--glass:rgba(255,255,255,.08);--rim:rgba(255,255,255,.42);--rim2:rgba(255,255,255,.12)}
+.wall{transform:translate(calc(var(--tx,0)*-14px),calc(var(--ty,0)*-14px));transition:transform .8s ease-out}
+.glass,.bill,.month,nav .cap,#plus span,.seg,.debt,.box2,.blank,.owe button,.cats,.resb,#authForms{
+  -webkit-backdrop-filter:blur(26px) saturate(1.9);backdrop-filter:blur(26px) saturate(1.9);
+  background-image:radial-gradient(160px circle at var(--mx,-300px) var(--my,-300px),rgba(255,255,255,var(--hl,0)),transparent 70%);
+  }
+.bill,.debt,.resb,.cats,.blank,.box2,.month,.seg,.owe button{will-change:transform}
+/* الإخفاء */
+.bill{position:relative}
+.bill .hl{position:relative;z-index:3;display:flex;align-items:center;gap:6px}
+.eye{flex:none;width:40px;height:40px;margin:-8px 0;border-radius:50%;border:0;display:grid;place-items:center;color:var(--txt);
+  background:rgba(255,255,255,.3);box-shadow:inset 0 1px 1px var(--rim),inset 0 0 0 1px var(--rim2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+:root[data-look=coal] .eye{background:rgba(255,255,255,.1)}
+.eye svg{width:22px;height:22px}.eye .on{display:none}.bill.hid .eye .on{display:block}.bill.hid .eye .off{display:none}
+.dots{display:none;gap:10px;height:62px;align-items:center;cursor:pointer}
+.dots i{width:15px;height:15px;border-radius:50%;background:var(--txt);animation:dot .5s var(--spring) backwards}
+.dots i:nth-child(2){animation-delay:.03s}.dots i:nth-child(3){animation-delay:.06s}.dots i:nth-child(4){animation-delay:.09s}.dots i:nth-child(5){animation-delay:.12s}.dots i:nth-child(6){animation-delay:.15s}
+@keyframes dot{from{transform:scale(0)}}
+.bill.hid .dots{display:flex}.bill.hid #hSavings{display:none}
+.bill.hid #hSavingsNote{font-size:0}.bill.hid #hSavingsNote::after{content:'بعد خصم ما عليّ من ديون يبقى: ••••';font-size:15px}
+.bill.hid #coins .arr{opacity:0}
+.bill.show #hSavings{animation:reveal .55s var(--spring)}
+@keyframes reveal{from{filter:blur(12px);opacity:0;transform:scale(.92)}}
+@media(max-width:389px){.dots{height:52px}}
+/* فقاعة عند اللمس */
+.pop{position:fixed;z-index:-1;pointer-events:none;border-radius:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);
+  background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.95) 0 4%,rgba(255,255,255,.3) 12%,transparent 34%),radial-gradient(circle,transparent 55%,rgba(255,255,255,.5) 96%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);animation:rise 2.6s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes rise{0%{transform:scale(.2);opacity:0}15%{transform:scale(1);opacity:1}85%{opacity:1}100%{transform:translate(var(--d),-220px) scale(1.15);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bub,.pk,.pop,.dots i{animation:none!important}.wall{transform:none}}
+
+/* الخانات فقاعات: تنتفخ وتتمطط مع الإصبع ثم ترتجّ */
+.bill,.debt,.resb,.cats,.blank,.box2,.it,.month,.seg,button,.pk,.dots,.modal .box{touch-action:manipulation;transform-origin:center}
+/* التمرير داخل حاوية ثابتة حتى لا يتحرك الشريط أو يُقص عند السحب */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{min-height:0;padding-bottom:0}
+#scr{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+nav,nav *{touch-action:none}
+/* زر الإضافة في الوسط: فقاعة بارزة ملونة تعلو الشريط */
+nav .cap{display:grid;grid-template-columns:1fr 1fr 74px 1fr 1fr;align-items:center;max-width:430px}
+nav .cap button{max-width:none}
+nav .lens{width:calc((100% - 10px - 74px)/4);transform:translateX(calc(var(--i,0)*-100% - var(--g,0px)))}
+nav #plus{position:relative;z-index:2;justify-self:center;align-self:start;margin-top:-24px;padding:0}
+#plus span{width:64px;height:64px;border-radius:50%;color:#fff;
+  background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.55),transparent 55%),linear-gradient(150deg,#5aa8ff,#0a64d2 55%,#5b3fd1);
+  box-shadow:0 0 0 4px rgba(255,255,255,.55),inset 0 2px 2px -1px rgba(255,255,255,.95),inset 0 -10px 16px -10px rgba(255,255,255,.6),0 14px 26px -8px rgba(10,80,210,.6)}
+:root[data-look=plum] #plus span{background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.55),transparent 55%),linear-gradient(150deg,#ff9ab0,#d23a6a 55%,#8a2fb5);box-shadow:0 0 0 4px rgba(255,255,255,.55),inset 0 2px 2px -1px rgba(255,255,255,.95),inset 0 -10px 16px -10px rgba(255,255,255,.6),0 14px 26px -8px rgba(200,40,100,.55)}
+:root[data-look=coal] #plus span{color:#2b1d00;background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.6),transparent 55%),linear-gradient(150deg,#ffe08a,#f2b632 55%,#e0812a);box-shadow:0 0 0 4px rgba(255,255,255,.14),inset 0 2px 2px -1px rgba(255,255,255,.9),0 14px 26px -8px rgba(240,170,40,.45)}
+#plus svg.i{width:30px;height:30px;stroke-width:2.8}
+body.slim nav #plus{margin-top:-14px}
+@media(max-width:350px){nav .cap{grid-template-columns:1fr 1fr 64px 1fr 1fr}nav .lens{width:calc((100% - 10px - 64px)/4)}#plus span{width:56px;height:56px}}
+nav .lens{left:0;right:auto;transition:none;transform-origin:center}
+/* شاشة الافتتاح بالأيقونة الزجاجية */
+.splash .arw,:root[data-look=coal] .splash .arw{stroke:#0a64d2}
+.splash .shade{opacity:.14}
 </style>
 <script>
 /* لون التطبيق: يُحفظ في هذا الجهاز ويُطبَّق قبل ظهور الصفحة */
-const LOOKS={'':'#0b5f50',plum:'#711f45',coal:'#2a2622'};
+const LOOKS={'':'#dfe8f6',plum:'#f6e1da',coal:'#0d0e12'};
 function setLook(l,keep){if(!(l in LOOKS))l='';if(l)document.documentElement.dataset.look=l;else delete document.documentElement.dataset.look;
   document.querySelector('meta[name=theme-color]').content=LOOKS[l];
   document.querySelectorAll('#looks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
@@ -256,11 +443,12 @@ setLook(look0);
 </script>
 </head>
 <body data-tab="home">
+<div class="wall"></div>
 <div class="splash" id="splash">
   <svg viewBox="0 0 512 540" width="176" height="186" aria-hidden="true">
     <ellipse class="shade" cx="256" cy="500" rx="120" ry="14"/>
     <g class="fall"><g class="spin">
-      <circle cx="256" cy="274" r="168" fill="#c67f12"/><circle cx="256" cy="250" r="168" fill="#ffc83d"/><circle cx="256" cy="250" r="134" fill="none" stroke="#dd9c1b" stroke-width="10"/>
+      <defs><radialGradient id="sgl" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></radialGradient><linearGradient id="sar" x1="0" y1="1" x2="0" y2="0" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#0a64d2"/><stop offset="1" stop-color="#5b8dff"/></linearGradient></defs><circle cx="256" cy="250" r="166" fill="url(#sgl)"/><circle cx="256" cy="250" r="163" fill="none" stroke="#fff" stroke-width="6"/><path d="M150 164a130 120 0 0 1 150-60" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".9"/>
       <path class="arw" pathLength="1" d="M256 326V180"/><path class="arw hd" pathLength="1" d="M256 174L190 240"/><path class="arw hd" pathLength="1" d="M256 174l66 66"/>
     </g></g>
   </svg>
@@ -289,6 +477,7 @@ setLook(look0);
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<div id="scr">
 <div class="field">
   <div class="w row top">
     <div><h1 id="ttl">ميزانيتي</h1></div>
@@ -303,17 +492,17 @@ setLook(look0);
 <main>
 <!-- ===== الرئيسية ===== -->
 <section class="tab on" id="t-home">
-  <div class="home-f"><div class="w"><div class="bill">
-    <div class="l">إجمالي المدخرات</div>
-    <div class="big" id="hSavings">0</div>
+  <div class="home-f"><div class="w"><div class="bill hid" id="bill">
+    <div class="l hl"><span>إجمالي المدخرات</span><button class="eye" id="eye" aria-label="إظهار الرصيد" aria-pressed="false"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.6 3.4M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/></svg></button></div>
+    <div class="big" id="hSavings">0</div><div class="dots" id="dots" role="button" tabindex="0" aria-label="الرصيد مخفي، اضغط للإظهار"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="note"><svg id="coins" viewBox="0 0 132 112" aria-hidden="true"></svg><span id="hSavingsNote"></span></div>
   </div></div></div>
   <div class="w">
     <div class="sec" id="hEmpty" hidden></div>
-    <div class="sec" id="hRes"><h2>نتيجة الشهر</h2>
+    <div class="sec" id="hRes"><h2>نتيجة الشهر</h2><div class="resb">
       <p class="find" id="hBadge"></p>
       <div class="strip" id="hStrip"></div>
-      <div class="trio"><div><div class="l">الدخل</div><div class="v" id="hInc"></div></div><div><div class="l">المصروفات</div><div class="v" id="hExp"></div></div></div>
+      <div class="trio"><div><div class="l">الدخل</div><div class="v" id="hInc"></div></div><div><div class="l">المصروفات</div><div class="v" id="hExp"></div></div></div></div>
     </div>
     <div class="sec" id="hCatSec"><h2>مصروفات الشهر حسب التصنيف</h2><div id="hCats"></div></div>
     <div class="sec"><h2>الديون</h2><div class="owe">
@@ -343,7 +532,7 @@ setLook(look0);
 
 <!-- ===== الإعدادات ===== -->
 <section class="tab" id="t-set"><div class="w">
-  <div class="box2"><h2>ألوان التطبيق</h2><div class="looks" id="looks"><button data-l="" style="--c:#0b5f50">زمردي</button><button data-l="plum" style="--c:#711f45">رمّاني</button><button data-l="coal" style="--c:#b98a1f">فحمي</button></div></div>
+  <div class="box2"><h2>الخلفية</h2><div class="looks" id="looks"><button data-l="" style="--c:#3fb9c4">بحر</button><button data-l="plum" style="--c:#ff7f9f">غروب</button><button data-l="coal" style="--c:#4a4038">ليل</button></div></div>
   <div class="box2"><h2>رصيد البداية</h2>
     <div id="startOpen">
       <p class="note" style="margin-bottom:10px">المبلغ الموجود لديك الآن. عند الحفظ يُسجَّل تاريخ الإدخال ويُقفل الرصيد، وكل حركة قبله تُعدّ سابقة ولا تُخصم منه.</p>
@@ -361,14 +550,15 @@ setLook(look0);
   </details>
 </div></section>
 </main>
+</div>
 
-<nav>
-  <button class="on" data-t="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>الرئيسية</button>
-  <button data-t="moves"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></svg>الحركات</button>
-  <button id="plus" onclick="openAdd()"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>إضافة</button>
-  <button data-t="debt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.5"/><path d="M2.5 20c0-4 2.5-6 5.5-6s5.5 2 5.5 6M15 8h6M18 5v6"/></svg>الديون</button>
-  <button data-t="set"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>الإعدادات</button>
-</nav>
+<nav><div class="cap"><i class="lens"></i>
+  <button class="on" data-t="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span class="lb">الرئيسية</span></button>
+  <button data-t="moves"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></svg><span class="lb">الحركات</span></button>
+  <button id="plus" aria-label="إضافة" onclick="openAdd()"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+  <button data-t="debt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.5"/><path d="M2.5 20c0-4 2.5-6 5.5-6s5.5 2 5.5 6M15 8h6M18 5v6"/></svg><span class="lb">الديون</span></button>
+  <button data-t="set"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span class="lb">الإعدادات</span></button>
+</div></nav>
 
 <div class="modal" id="addModal" role="dialog" aria-modal="true" aria-label="إضافة" onclick="if(event.target===this)closeAdd()"><div class="box">
   <div class="row"><h2 id="addTitle"></h2><button class="icon" aria-label="إغلاق" onclick="closeAdd()"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -478,10 +668,23 @@ function shiftMonth(n){cur=new Date(cur.getFullYear(),cur.getMonth()+n,1);render
 document.querySelectorAll('#looks button').forEach(b=>b.onclick=()=>setLook(b.dataset.l,true));setLook(look0);
 if(window.visualViewport){const kb=()=>{const v=visualViewport,h=Math.max(0,innerHeight-v.height-v.offsetTop);document.documentElement.style.setProperty('--kb',(h>80?h:0)+'px');};visualViewport.addEventListener('resize',kb);visualViewport.addEventListener('scroll',kb);}
 let back=null;new MutationObserver(()=>{const m=document.querySelector('.modal.on');document.body.classList.toggle('lock',!!m);if(m&&!m.contains(document.activeElement)){back=back||document.activeElement;const x=m.querySelector('.box');x.tabIndex=-1;x.focus({preventScroll:true});}else if(!m&&back){back.isConnected&&back.focus({preventScroll:true});back=null;}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+/* فقاعات التصنيفات: كل فقاعة تلتصق بما قبلها في أقرب موضع إلى الوسط */
+const TINT=['255,196,61','46,170,180','240,110,130','150,120,230','70,190,120','255,140,80','90,150,235','200,120,190'];
+function pack(cats,exp){const c=cats.slice(0,8).map(([n,v])=>({n,v,r:Math.max(Math.sqrt(v),Math.sqrt(cats[0][1])*.34)})),g=1.5,put=[];
+  c.forEach((o,k)=>{if(!k){o.x=o.y=0;put.push(o);return;}let best=1e9;
+    for(const p of put)for(let a=0;a<360;a+=4){const d=p.r+o.r+g,x=p.x+d*Math.cos(a*Math.PI/180),y=p.y+d*Math.sin(a*Math.PI/180);
+      if(put.every(q=>Math.hypot(q.x-x,q.y-y)>=q.r+o.r+g-.01)){const s=Math.hypot(x*.72,y*1.25);if(s<best){best=s;o.x=x;o.y=y;}}}
+    put.push(o);});
+  const x0=Math.min(...c.map(o=>o.x-o.r)),x1=Math.max(...c.map(o=>o.x+o.r)),y0=Math.min(...c.map(o=>o.y-o.r)),y1=Math.max(...c.map(o=>o.y+o.r));
+  const W=Math.max(x1-x0,(y1-y0)*1.12),H=y1-y0,off=(W-(x1-x0))/2;
+  return `<div class="pack" aria-hidden="true" style="aspect-ratio:${W}/${H}">`+c.map((o,k)=>{const w=o.r*2/W*100,f=w*.135;
+    return `<div class="pk" data-v="${fmt(o.v)}" style="--t:rgba(${TINT[k]},.5);width:${w}%;height:${o.r*2/H*100}%;left:${(o.x-o.r-x0+off)/W*100}%;top:${(o.y-o.r-y0)/H*100}%;animation-delay:-${k*1.1}s;font-size:${f}cqw"><span style="font-size:${w<24?0:1}em;max-width:84%">${w<24?'':esc(o.n)}</span>${w<24?catIco(o.n):''}<b style="font-size:${w<24?1.5:1.25}em">${Math.round(o.v/exp*100)}%</b></div>`;}).join('')+'</div>';}
+/* الشريط ينكمش عند النزول ويعود عند الصعود */
+let ly=0;scr.addEventListener('scroll',()=>{const y=scr.scrollTop;if(Math.abs(y-ly)<8)return;document.body.classList.toggle('slim',y>ly&&y>60);ly=y;},{passive:true});
 const TTL={home:'ميزانيتي',moves:'الحركات',debt:'الديون',set:'الإعدادات'};
 function go(t){document.querySelectorAll('nav [data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id==='t-'+t));
-  document.body.dataset.tab=t;ttl.textContent=TTL[t];window.scrollTo(0,0);}
+  {const L=document.querySelector('.lens'),n=['home','moves','debt','set'].indexOf(t),c=getComputedStyle(L.parentNode).gridTemplateColumns.split(' ');L.style.setProperty('--g',(n>=2?parseFloat(c[2])||74:0)+'px');L.style.setProperty('--i',n);}document.body.classList.remove('slim');document.body.dataset.tab=t;ttl.textContent=TTL[t];scr.scrollTo(0,0);}
 document.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
 let moves='exp';
 function setMoves(v){moves=v;mvExp.classList.toggle('on',v==='exp');mvInc.classList.toggle('on',v==='inc');expList.hidden=v!=='exp';incList.hidden=v!=='inc';render();}
@@ -598,7 +801,7 @@ function render(){
 
   const byCat={};me.forEach(x=>byCat[x.category]=(byCat[x.category]||0)+x.amount);
   const cats=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
-  hCats.innerHTML=cats.length?cats.map(([c,v])=>`<div class="cat"><i style="width:${v/exp*100}%"></i>${catIco(c)}<span class="n">${esc(c)}</span><b>${fmt(v)}</b><span class="p">${Math.round(v/exp*100)}%</span></div>`).join(''):'<div class="empty">لا توجد مصروفات في هذا الشهر</div>';
+  hCats.innerHTML=cats.length?pack(cats,exp)+'<div class="cats">'+cats.map(([c,v])=>`<div class="cat"><i style="width:${v/exp*100}%"></i>${catIco(c)}<span class="n">${esc(c)}</span><b>${fmt(v)}</b><span class="p">${Math.round(v/exp*100)}%</span></div>`).join('')+'</div>':'<div class="empty">لا توجد مصروفات في هذا الشهر</div>';
 
   const sortD=(a,b)=>b.date.localeCompare(a.date);
   const sortNew=(a,b)=>b.date.localeCompare(a.date)||((b.created||0)-(a.created||0));
@@ -669,6 +872,64 @@ window.onAuth=async user=>{
 };
 </script>
 
+<script>
+(()=>{const bill=document.getElementById('bill'),eye=document.getElementById('eye'),dots=document.getElementById('dots'),root=document.documentElement;
+/* الإخفاء: مخفي عند الفتح، ويعود مخفياً عند مغادرة التطبيق */
+const hide=h=>{bill.classList.toggle('hid',h);bill.classList.toggle('show',!h);eye.setAttribute('aria-pressed',String(!h));eye.setAttribute('aria-label',h?'إظهار الرصيد':'إخفاء الرصيد');};
+eye.onclick=()=>hide(!bill.classList.contains('hid'));dots.onclick=()=>hide(false);
+dots.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hide(false);}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hide(true);});
+/* فقاعة التصنيف تعرض مبلغها عند لمسها */
+document.addEventListener('click',e=>{const k=e.target.closest('.pk');if(!k)return;const b=k.querySelector('b');if(!b.dataset.p){b.dataset.p=b.textContent;b.textContent=k.dataset.v;setTimeout(()=>{b.textContent=b.dataset.p;delete b.dataset.p;},1800);}});
+const STILL=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* عدسة الشريط: تنزلق إلى القسم، تتجاوزه مسافة ثابتة ثم ترتدّ، وتتمدد أثناء انتقالها */
+const L=document.querySelector('.lens'),CAP=L.parentNode,TB=()=>[...CAP.querySelectorAll('button[data-t]')];
+let li=L.style.getPropertyValue('--i')||'0',lx=null,anim=null;
+const tgt=i=>{const b=TB()[+i]||TB()[0];return {x:b.offsetLeft,w:b.offsetWidth};};
+function place(){const t=tgt(li);if(anim){anim.cancel();anim=null;}L.style.width=t.w+'px';L.style.transform=`translateX(${t.x}px)`;lx=t.x;}
+function glide(){if(STILL)return place();const t=tgt(li),nx=t.x;let from=lx;
+  if(anim&&anim.playState==='running'){const r=L.getBoundingClientRect(),c=CAP.getBoundingClientRect();from=r.left+r.width/2-c.left-CAP.clientLeft-L.offsetWidth/2;anim.cancel();}
+  L.style.width=t.w+'px';L.style.transform=`translateX(${nx}px)`;lx=nx;
+  if(from==null||Math.abs(nx-from)<1)return;
+  const d=Math.sign(nx-from),O=9,eo=u=>1-Math.pow(1-u,3),io=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,K=[];
+  for(let n=0;n<=24;n++){const u=n/24;let x,sx=1,sy=1;
+    if(u<=.62){const v=u/.62;x=from+(nx+d*O-from)*eo(v);const s=Math.sin(Math.PI*Math.min(1,v*1.15));sx=1+.32*s;sy=1-.16*s;}
+    else if(u<=.84){const v=(u-.62)/.22;x=nx+d*O+(-d*O*1.35)*io(v);const s=Math.sin(Math.PI*v);sx=1-.05*s;sy=1+.06*s;}
+    else{const v=(u-.84)/.16;x=nx-d*O*.35+d*O*.35*io(v);}
+    K.push({offset:u,transform:`translateX(${x.toFixed(2)}px) scale(${sx.toFixed(3)},${sy.toFixed(3)})`});}
+  anim=L.animate(K,{duration:600,easing:'linear'});anim.onfinish=()=>{anim=null;};}
+new MutationObserver(()=>{const v=L.style.getPropertyValue('--i');if(v===''||v===li)return;li=v;glide();}).observe(L,{attributes:true,attributeFilter:['style']});
+place();addEventListener('resize',place);addEventListener('load',place);document.fonts&&document.fonts.ready.then(place);setTimeout(place,400);
+if(STILL)return;
+/* كل خانة فقاعة: تنتفخ تحت الإصبع، وتتمطط باتجاه السحب، ثم ترتجّ وترجع */
+const SMALL='button:not(.it),.month,.pk,.dots',BIG='.it,.bill,.debt,.resb,.cats,.blank,.box2,.modal .box';
+const LIT='.bill,.debt,.resb,.cats,.blank,.box2,.month,.seg,nav .cap';
+let A=null;const cl=(v,m)=>Math.max(-m,Math.min(m,v));
+function shape(dx,dy){const sm=A.small,base=sm?1.07:.985,d=Math.hypot(dx,dy),st=1+Math.min(d/(sm?260:420),sm?.09:.035),
+  tx=cl(dx*(sm?.22:.05),sm?7:5),ty=cl(dy*(sm?.22:.05),sm?7:5),h=Math.abs(dx)>=Math.abs(dy);
+  return {s:d<2?`${base} ${base}`:h?`${(base*st).toFixed(3)} ${(base/st).toFixed(3)}`:`${(base/st).toFixed(3)} ${(base*st).toFixed(3)}`,t:`${tx.toFixed(1)}px ${ty.toFixed(1)}px`};}
+function set(o,fast){const e=A.el;e.style.transition=fast?'scale .12s ease-out,translate .12s ease-out':'scale .45s cubic-bezier(.34,1.56,.5,1),translate .45s cubic-bezier(.34,1.56,.5,1)';e.style.scale=o.s;e.style.translate=o.t;}
+function lit(el,e){if(!el)return;const r=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-r.left+'px');el.style.setProperty('--my',e.clientY-r.top+'px');}
+addEventListener('pointerdown',e=>{if(A)return;const sm=e.target.closest(SMALL),el=sm||e.target.closest(BIG),g=e.target.closest(LIT);
+  if(g){lit(g,e);g.style.setProperty('--hl',.55);}
+  if(!el||e.target.closest('input,select,textarea'))return;
+  A={el,g,id:e.pointerId,x:e.clientX,y:e.clientY,small:!!sm};set(shape(0,0),false);},{passive:true});
+addEventListener('pointermove',e=>{if(!A||e.pointerId!==A.id)return;lit(A.g,e);set(shape(e.clientX-A.x,e.clientY-A.y),true);},{passive:true});
+function end(wobble){if(!A)return;const {el,g,small}=A,s0=el.style.scale||'1 1',t0=el.style.translate||'0px 0px';A=null;
+  if(g)setTimeout(()=>g.style.setProperty('--hl',0),140);
+  el.style.transition='none';el.style.scale='';el.style.translate='';
+  const k=small?1:.45;
+  el.animate(wobble?[{scale:s0,translate:t0},{scale:`${1+.05*k} ${1-.05*k}`,translate:'0px 0px',offset:.28},{scale:`${1-.025*k} ${1+.025*k}`,translate:'0px 0px',offset:.52},{scale:`${1+.01*k} ${1-.01*k}`,translate:'0px 0px',offset:.76},{scale:'1 1',translate:'0px 0px'}]
+    :[{scale:s0,translate:t0},{scale:'1 1',translate:'0px 0px'}],{duration:wobble?640:320,easing:'ease-out'});}
+addEventListener('pointerup',()=>end(true));addEventListener('pointercancel',()=>end(false));
+/* الحقول تنتفخ قليلاً عند الكتابة فيها */
+document.addEventListener('focusin',e=>{const f=e.target.closest('input,select,textarea');if(f)f.animate([{scale:'1 1'},{scale:'1.03 1.06',offset:.35},{scale:'.995 .99',offset:.7},{scale:'1 1'}],{duration:520,easing:'ease-out'});});
+/* ميلان الهاتف يحرّك الخلفية قليلاً */
+let asked=0;const tilt=e=>{if(e.gamma==null)return;root.style.setProperty('--tx',Math.max(-1,Math.min(1,e.gamma/30)).toFixed(3));root.style.setProperty('--ty',Math.max(-1,Math.min(1,(e.beta-45)/30)).toFixed(3));};
+const on=()=>addEventListener('deviceorientation',tilt);
+if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')addEventListener('pointerup',()=>{if(asked++)return;DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')on();}).catch(()=>{});});else on();
+})();
+</script>
 <script type="module">
 /* ============================================================
    إعدادات Firebase — ضع هنا القيم من مشروعك (Project settings ← Your apps)
